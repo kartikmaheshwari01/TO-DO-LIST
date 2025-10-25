@@ -1,0 +1,287 @@
+/* General Reset and Body Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #b88161 0%, #FF6772 100%);
+    background-size: 400% 400%;
+    animation: gradientAnimation 15s ease infinite;
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; 
+}
+
+
+/* Gradient Animation Keyframes */
+@keyframes gradientAnimation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Container Styling */
+.container {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); /* Slightly stronger shadow */
+    max-width: 600px;
+    width: 100%;
+    position: relative; /* For potential future positioning */
+    z-index: 1; /* Ensure it's above background */
+}
+
+h1 {
+    text-align: center;
+    color: #4a90e2;
+    margin-bottom: 30px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Input Group Styling */
+.input-group {
+    display: flex;
+    margin-bottom: 30px;
+}
+
+#taskInput {
+    flex-grow: 1;
+    padding: 12px 15px;
+    border: 2px solid #ccc;
+    border-radius: 10px 0 0 10px;
+    font-size: 16px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#taskInput:focus {
+    border-color: #4a90e2;
+    outline: none;
+    box-shadow: 0 0 8px rgba(74, 144, 226, 0.4);
+}
+
+#addTaskBtn {
+    background-color: #4a90e2;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 0 10px 10px 0;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.1s, box-shadow 0.3s;
+    box-shadow: 0 4px 10px rgba(74, 144, 226, 0.2);
+}
+
+#addTaskBtn:hover {
+    background-color: #3a7bd5;
+    box-shadow: 0 6px 15px rgba(74, 144, 226, 0.3);
+}
+
+#addTaskBtn:active {
+    transform: scale(0.98);
+    box-shadow: 0 2px 5px rgba(74, 144, 226, 0.2);
+}
+
+/* Task List Styling with Scrollbar */
+#taskList {
+    list-style: none;
+    max-height: 350px; /* Set a max height for the task list container */
+    overflow-y: auto; /* Enable vertical scrolling */
+    padding-right: 10px; /* Space for the scrollbar */
+    margin-right: -10px; /* Compensate for padding to keep alignment */
+}
+
+/* Custom Scrollbar Styles (for WebKit browsers like Chrome, Safari) */
+#taskList::-webkit-scrollbar {
+    width: 8px; /* Width of the scrollbar */
+}
+
+#taskList::-webkit-scrollbar-track {
+    background: #f1f1f1; /* Color of the track */
+    border-radius: 10px;
+}
+
+#taskList::-webkit-scrollbar-thumb {
+    background: #888; /* Color of the scroll thumb */
+    border-radius: 10px;
+    transition: background 0.3s;
+}
+
+#taskList::-webkit-scrollbar-thumb:hover {
+    background: #555; /* Color of the scroll thumb on hover */
+}
+
+
+.task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px;
+    margin-bottom: 10px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: background-color 0.3s, box-shadow 0.3s;
+    border-left: 5px solid #ffcd58; /* Pending color-code */
+}
+
+.task-item:hover {
+    background-color: #f1f1f1;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.task-content {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    cursor: pointer;
+}
+
+.task-text {
+    margin-left: 10px;
+    font-size: 16px;
+    word-wrap: break-word;
+    max-width: calc(100% - 40px); /* Adjust for checkbox width */
+    color: #444; /* Slightly darker for better readability */
+}
+
+/* Mark as Done Styling (Color-Coding) */
+.task-item.done {
+    border-left: 5px solid #28a745; /* Done color-code */
+    background-color: #e6ffe9;
+    opacity: 0.9; /* Slightly less opaque to show it's done */
+}
+
+.task-item.done .task-text {
+    text-decoration: line-through;
+    color: #6c757d;
+}
+
+/* Checkbox and Buttons */
+input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #4a90e2;
+    cursor: pointer;
+    min-width: 20px; /* Ensure checkbox doesn't shrink */
+}
+
+.task-actions button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-left: 10px;
+    font-size: 18px;
+    color: #6c757d;
+    transition: color 0.3s, transform 0.1s;
+    padding: 5px; /* Make clickable area larger */
+}
+
+.task-actions .edit-btn:hover {
+    color: #4a90e2;
+    transform: scale(1.1);
+}
+
+.task-actions .delete-btn:hover {
+    color: #dc3545;
+    transform: scale(1.1);
+}
+
+/* Footer Styling */
+footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #999;
+    font-size: 12px;
+}
+
+/* Responsive Design */
+@media (max-width: 500px) {
+    .container {
+        padding: 20px;
+        border-radius: 15px;
+    }
+    
+    .input-group {
+        flex-direction: column;
+    }
+
+    #taskInput {
+        border-radius: 10px;
+        margin-bottom: 10px;
+    }
+
+    #addTaskBtn {
+        border-radius: 10px;
+    }
+
+    .task-item {
+        flex-wrap: wrap;
+        padding: 10px;
+    }
+    
+    .task-content {
+        width: 100%;
+        margin-bottom: 10px; /* Space between content and actions on small screens */
+    }
+
+    .task-text {
+        max-width: calc(100% - 30px); /* Adjust for checkbox */
+    }
+
+    .task-actions {
+        width: 100%;
+        display: flex;
+        justify-content: flex-end; /* Align buttons to the right */
+    }
+
+    .task-actions button {
+        margin-left: 15px;
+    }
+}
+
+/* Footer Styling */
+footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #999;
+    font-size: 12px;
+    /* Added display flex to center items vertically */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* New Feedback Link Styling */
+#feedbackLink {
+    color: #4a90e2; /* Blue color matching the button */
+    text-decoration: none; /* Remove underline */
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 10px; /* Space between link and copyright text */
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: color 0.3s, background-color 0.3s;
+}
+
+#feedbackLink:hover {
+    color: white;
+    background-color: #4a90e2; /* Background highlight on hover */
+}
+
+/* Ensure the icon has some margin */
+#feedbackLink i {
+    margin-left: 5px;
+}
+
